@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header" class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2 3 9v14l13 7 13-7V9L16 2Zm0 5 8 4.3v9.4L16 25l-8-4.3v-9.4L16 7Zm0 3-5 2.7v5.6l5 2.7 5-2.7v-5.6L16 10Z"/></svg></span>
+            <span class="brand-name">IOTSTAR <b>SHOP</b><small>SMART STORE MANAGEMENT</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link" th:href="@{/}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/></svg>Dashboard</a>
+            <a class="nav-link" th:href="@{/products}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>Products</a>
+            <a sec:authorize="hasRole('ADMIN')" class="nav-link" th:href="@{/users}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87m-1-11.13a4 4 0 0 1 0 7.75"/></svg>Users</a>
+            <a sec:authorize="isAuthenticated()" class="user-chip" th:href="@{/profile}" aria-label="Open personal profile">
+                <span class="user-avatar user-avatar-fallback" id="header-avatar-fallback"
+                      th:hidden="${headerAvatarUrl != null}" aria-hidden="true">✦</span>
+                <img class="user-avatar user-avatar-image" id="header-avatar-image"
+                     th:if="${headerAvatarUrl != null}" th:src="${headerAvatarUrl}" alt="">
+                <span sec:authentication="name">User</span>
+            </a>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="inline-form">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="logout-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Logout</button>
+            </form>
+            <a sec:authorize="isAnonymous()" class="login-button" th:href="@{/login}">Login <span aria-hidden="true">→</span></a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

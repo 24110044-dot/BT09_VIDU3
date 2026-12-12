@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/layout :: layout(~{::title}, ~{::section})}">
+<head><title th:text="${editing ? 'Edit User' : 'Create User'}">User</title></head>
+<body><section class="card form-card">
+    <h1 th:text="${editing ? 'Edit User' : 'Create User'}"></h1>
+    <form th:action="${editing ? '/users/edit/' + userDTO.id : '/users/create'}" th:object="${userDTO}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <label>Username<input th:field="*{username}" maxlength="50"><span class="field-error" th:errors="*{username}"></span></label>
+        <label>Email<input th:field="*{email}" type="email" maxlength="150"><span class="field-error" th:errors="*{email}"></span></label>
+        <label>Full name<input th:field="*{fullName}" maxlength="500"><span class="field-error" th:errors="*{fullName}"></span></label>
+        <label>Role<select th:field="*{roleName}"><option value="ROLE_USER">ROLE_USER</option><option value="ROLE_ADMIN">ROLE_ADMIN</option></select></label>
+        <label class="checkbox"><input th:field="*{enabled}" type="checkbox"> Enabled</label>
+        <button class="btn" type="submit" th:text="${editing ? 'Save changes' : 'Create user'}"></button>
+        <a class="btn secondary" th:href="@{/users}">Cancel</a>
+    </form>
+</section></body></html>

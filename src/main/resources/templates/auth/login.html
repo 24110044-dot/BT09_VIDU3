@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Login - IOTSTAR SHOP</title></head>
+<body><section class="auth-card card">
+    <h1>Login</h1>
+    <div th:if="${loginUnverified}" class="alert warning" role="alert">
+        Tài khoản chưa xác minh email. Vui lòng nhập email và mã OTP để hoàn tất kích hoạt.
+        <a class="alert-link" th:href="@{/verify-otp}">Xác minh tài khoản</a>
+    </div>
+    <div th:if="${loginError}" class="alert danger" role="alert">Tên đăng nhập hoặc mật khẩu không chính xác.</div>
+    <div th:if="${logoutSuccess}" class="alert success" role="status">Bạn đã đăng xuất.</div>
+    <form th:action="@{/login}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <label>Tên đăng nhập<input type="text" name="username" autocomplete="username" required></label>
+        <label>Mật khẩu<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Đăng nhập</button>
+    </form>
+    <p><a th:href="@{/forgot-password}">Quên mật khẩu?</a> <a th:href="@{/register}">Tạo tài khoản</a></p>
+</section></body></html>

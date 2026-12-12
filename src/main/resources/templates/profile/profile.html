@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Hồ sơ cá nhân - IOTSTAR SHOP</title></head>
+<body><section class="profile-page">
+    <header class="profile-heading">
+        <div>
+            <p class="profile-breadcrumb"><a th:href="@{/}">Dashboard</a><span>/</span> Hồ sơ cá nhân</p>
+            <span class="otp-kicker">IOTSTAR ACCOUNT</span>
+            <h1>Hồ sơ cá nhân</h1>
+            <p>Quản lý thông tin tài khoản và ảnh đại diện của bạn.</p>
+        </div>
+    </header>
+
+    <div class="profile-card card">
+        <section class="profile-avatar-panel" aria-labelledby="profile-name">
+            <form class="profile-avatar-form" id="avatar-form" th:action="@{/profile/avatar}"
+                  method="post" enctype="multipart/form-data">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"
+                       th:attr="data-header=${_csrf.headerName}">
+                <div class="profile-avatar-wrap">
+                    <button class="profile-avatar" id="avatar-picker-trigger" type="button"
+                            aria-label="Chọn ảnh đại diện mới">
+                        <span class="profile-avatar-placeholder" id="avatar-placeholder"
+                              th:hidden="${profileAvatarUrl != null}" th:text="${profileInitials}">PH</span>
+                        <img id="avatar-current" alt="Ảnh đại diện hiện tại" th:src="${profileAvatarUrl}"
+                             th:hidden="${profileAvatarUrl == null}" th:data-current-src="${profileAvatarUrl}">
+                        <img id="avatar-preview" alt="Ảnh đại diện xem trước" hidden>
+                        <span class="profile-avatar-overlay">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.2-2h4.6l1.2 2h2A1.5 1.5 0 0 1 18 8.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 16.5v-8Z"/>
+                                <circle cx="10" cy="12.5" r="3"/>
+                            </svg>
+                            <span>Thay đổi ảnh</span>
+                        </span>
+                    </button>
+                    <input class="visually-hidden" id="avatar-file-input" name="avatar" type="file"
+                           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                </div>
+                <p class="profile-file-name" id="avatar-file-name" hidden></p>
+                <div class="profile-avatar-actions">
+                    <button class="btn secondary" id="avatar-cancel" type="button" disabled>Hủy</button>
+                    <button class="btn" id="avatar-save" type="button" disabled>Lưu ảnh</button>
+                    <button class="btn secondary profile-delete" id="avatar-delete" type="button"
+                            th:hidden="${profileAvatarUrl == null}">Xóa ảnh</button>
+                </div>
+            </form>
+            <h2 id="profile-name" th:text="${profileFullName}">Tên người dùng</h2>
+            <p class="profile-handle" th:text="'@' + ${profileUsername}">@username</p>
+            <span class="profile-status" th:classappend="${profileEnabled} ? ' is-active' : ' is-inactive'"
+                  th:text="${profileEnabled} ? 'Tài khoản đang hoạt động' : 'Tài khoản chưa kích hoạt'">
+                Tài khoản đang hoạt động
+            </span>
+
+            <p class="profile-feedback" id="avatar-feedback" role="status" aria-live="polite">
+                Chọn ảnh JPG, PNG hoặc WEBP tối đa 10 MB. Ảnh sẽ tải lên khi bạn bấm Lưu ảnh.
+            </p>
+            <p class="profile-error" id="avatar-error" role="alert" hidden></p>
+        </section>
+
+        <section class="profile-details" aria-labelledby="profile-details-title">
+            <div class="profile-details-heading">
+                <span class="section-kicker">ACCOUNT DETAILS</span>
+                <h2 id="profile-details-title">Thông tin tài khoản</h2>
+            </div>
+            <dl class="profile-fields">
+                <div class="profile-field">
+                    <dt>Username</dt>
+                    <dd th:text="${profileUsername}">username</dd>
+                </div>
+                <div class="profile-field">
+                    <dt>Email</dt>
+                    <dd th:text="${profileEmail}">email@example.com</dd>
+                </div>
+                <div class="profile-field">
+                    <dt>Họ và tên</dt>
+                    <dd th:text="${profileFullName}">Tên người dùng</dd>
+                </div>
+                <div class="profile-field">
+                    <dt>Vai trò</dt>
+                    <dd><span class="profile-role" th:text="${profileRole}">USER</span></dd>
+                </div>
+            </dl>
+            <a class="btn secondary profile-back" th:href="@{/}">Quay lại trang chủ</a>
+        </section>
+    </div>
+    <script th:src="@{/js/profile-avatar.js}" defer></script>
+</section>
+</body></html>

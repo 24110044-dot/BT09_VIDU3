@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layouts/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Products - IOTSTAR SHOP</title></head>
+<body><section>
+    <div class="page-heading"><h1>Products</h1><a class="btn" th:href="@{/products/create}">Create Product</a></div>
+    <form class="searchbar" th:action="@{/products}" method="get">
+        <input name="keyword" th:value="${keyword}" placeholder="Search name or description">
+        <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>Image</th><th>Name</th><th>Price</th><th>User</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+        <tr th:each="product : ${products.content}">
+            <td th:text="${product.id}"></td>
+            <td><img class="thumb" th:if="${product.imageUrl}" th:src="${#strings.arraySplit(product.imageUrl,'|')[0]}" alt="Product"></td>
+            <td><span th:text="${product.name}"></span>
+                <span class="status hidden-product" th:if="${isAdmin and product.hidden}">Hidden</span>
+            </td>
+            <td th:text="${#numbers.formatDecimal(product.price,1,'COMMA',2,'POINT')}"></td>
+            <td th:text="${product.username}"></td>
+            <td><span class="status" th:classappend="${product.hidden} ? ' inactive' : ' active'"
+                      th:text="${product.hidden} ? 'Hidden' : 'Visible'"></span></td>
+            <td class="action-cell"><div class="actions">
+                <a class="btn small secondary" th:href="@{/products/edit/{id}(id=${product.id})}">Edit</a>
+                <form sec:authorize="hasRole('ADMIN')"
+                      th:action="@{/products/admin/{id}/visibility(id=${product.id})}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <input type="hidden" name="hidden" th:value="${!product.hidden}">
+                    <button class="btn small" th:classappend="${product.hidden} ? ' secondary' : ' danger'"
+                            type="submit" th:text="${product.hidden} ? 'Show' : 'Hide'"></button>
+                </form>
+                <form th:action="@{/products/delete/{id}(id=${product.id})}" method="post" onsubmit="return confirm('Delete this product?')">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button class="btn small danger" type="submit">Delete</button>
+                </form>
+            </div></td>
+        </tr>
+        </tbody>
+    </table></div>
+    <nav class="pagination" th:if="${products.totalPages > 1}">
+        <a th:if="${products.hasPrevious()}" th:href="@{/products(keyword=${keyword},page=${products.number-1},size=${products.size})}">Previous</a>
+        <span th:text="${products.number + 1} + ' / ' + ${products.totalPages}"></span>
+        <a th:if="${products.hasNext()}" th:href="@{/products(keyword=${keyword},page=${products.number+1},size=${products.size})}">Next</a>
+    </nav>
+</section></body></html>

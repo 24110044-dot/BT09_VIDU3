@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layouts/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Dashboard - IOTSTAR SHOP</title></head>
+<body>
+<section class="dashboard">
+    <div class="hero">
+        <div class="hero-content">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> IOTSTAR MANAGEMENT SYSTEM</span>
+            <h1>WELCOME TO<br><span>IOTSTAR SHOP</span></h1>
+            <p>Hệ thống quản lý người dùng và sản phẩm thông minh.</p>
+            <a class="btn hero-cta" th:href="@{/products}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+                Explore Products
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit-ring"></div>
+            <div class="orbit-core"><span>IS</span></div>
+            <i class="spark spark-one"></i><i class="spark spark-two"></i><i class="spark spark-three"></i>
+        </div>
+        <div class="hero-bottom-line" aria-hidden="true"></div>
+    </div>
+
+    <div class="section-heading">
+        <div><span class="section-kicker">OVERVIEW</span><h2>Store at a glance</h2></div>
+        <span class="live-status"><span></span> LIVE DASHBOARD</span>
+    </div>
+
+    <div class="stats">
+        <article class="card stat stat-users">
+            <div class="stat-top"><span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87m-1-11.13a4 4 0 0 1 0 7.75"/></svg>
+            </span><span class="stat-index">01 / USERS</span></div>
+            <span class="stat-label">TOTAL USERS</span>
+            <strong th:text="${totalUsers}">0</strong>
+            <span class="stat-caption">Registered accounts in your store</span>
+            <span class="stat-glow" aria-hidden="true"></span>
+        </article>
+        <article class="card stat stat-products">
+            <div class="stat-top"><span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+            </span><span class="stat-index">02 / CATALOG</span></div>
+            <span class="stat-label">TOTAL PRODUCTS</span>
+            <strong th:text="${totalProducts}">0</strong>
+            <span class="stat-caption">Products currently in the catalog</span>
+            <span class="stat-glow" aria-hidden="true"></span>
+        </article>
+    </div>
+
+    <div class="section-heading actions-heading">
+        <div><span class="section-kicker">GET STARTED</span><h2>Quick actions</h2></div>
+    </div>
+    <div class="quick-actions">
+        <a class="action-card action-products" th:href="@{/products}">
+            <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Zm0 0 8 4.5m8-4.5-8 4.5m0 0V21m-4-9 8-4.5"/></svg></span>
+            <span class="action-copy"><strong>Manage Products</strong><small>Explore and manage your catalog</small></span>
+            <span class="action-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a sec:authorize="hasRole('ADMIN')" class="action-card action-users" th:href="@{/users}">
+            <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87m-1-11.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="action-copy"><strong>Manage Users</strong><small>Review accounts and access roles</small></span>
+            <span class="action-arrow" aria-hidden="true">↗</span>
+        </a>
+    </div>
+</section>
+</body>
+</html>

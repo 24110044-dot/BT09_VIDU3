@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Register - IOTSTAR SHOP</title></head>
+<body><section class="auth-card card">
+    <h1>Register</h1>
+    <form th:action="@{/register}" th:object="${registerDTO}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <label>Username<input th:field="*{username}" maxlength="50"><span class="field-error" th:errors="*{username}"></span></label>
+        <label>Email<input th:field="*{email}" type="email" maxlength="150"><span class="field-error" th:errors="*{email}"></span></label>
+        <label>Full name<input th:field="*{fullName}" maxlength="500"><span class="field-error" th:errors="*{fullName}"></span></label>
+        <label>Password<input th:field="*{password}" type="password" minlength="6"><span class="field-error" th:errors="*{password}"></span></label>
+        <label>Confirm password<input th:field="*{confirmPassword}" type="password"><span class="field-error" th:errors="*{confirmPassword}"></span></label>
+        <button class="btn" type="submit">Create account</button>
+    </form>
+    <p><a th:href="@{/login}">Already have an account?</a></p>
+</section></body></html>

@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/layout :: layout(~{::title}, ~{::section})}">
+<head><title>Error - IOTSTAR SHOP</title></head>
+<body><section class="card error-page">
+    <h1 th:text="${status}">Error</h1><p th:text="${message}">Unexpected error</p>
+    <a class="btn" th:href="@{/}">Back to dashboard</a>
+</section></body></html>
